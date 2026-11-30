@@ -1,0 +1,5 @@
+# Rubik's Cube solver
+
+A deterministic two-phase Rubik's Cube solver for make.fun's "Build the best Rubik's Cube solver, 29 November 2026" bounty. It runs the kit's own two-phase solver (`twophase.mjs`, MIT, see `NOTICE`) as a portfolio: for each cube it tries all 24 whole-cube rotations of the cube and all 24 rotations of its inverse cube, each with a fixed budget of 1,000,000 search nodes, and keeps the shortest solution found, verified against the original cube before it is written. The whole-cube rotations and the inverse cube live in `rotate.mjs`; the entry point is `main.ts`, which reads each instance under `$MAKEFUN_INPUT_DIR/<id>/cube.txt` (default `/input`) and writes `$MAKEFUN_OUTPUT_DIR/<id>/solution.txt` (default `/output`).
+
+Run it locally on the practice set with `MAKEFUN_INPUT_DIR=<kit>/practice/input MAKEFUN_OUTPUT_DIR=<out> node main.ts`, then score the outputs with the kit's scorer. The portfolio idea is that the two-phase search's pruning tables are not symmetric under rotation, so the same cube seen from 24 angles (and its inverse from 24 more) yields shorter solutions than one view alone.
